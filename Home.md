@@ -34,14 +34,33 @@ J002  | J111 | J120 | J165
 ## 백엔드
 
 ![NestJS](https://img.shields.io/badge/nestjs-%23E0234E.svg?style=for-the-badge&logo=nestjs&logoColor=white)
-![Nginx](https://img.shields.io/badge/nginx-%23009639.svg?style=for-the-badge&logo=nginx&logoColor=white)
-![Socket.io](https://img.shields.io/badge/Socket.io-black?style=for-the-badge&logo=socket.io&badgeColor=010101)
+![Postgres](https://img.shields.io/badge/postgres-%23316192.svg?style=for-the-badge&logo=postgresql&logoColor=white)
 ![JWT](https://img.shields.io/badge/JWT-black?style=for-the-badge&logo=JSON%20web%20tokens)
+![TypeOrm](https://img.shields.io/badge/TypeOrm-3178C6?style=for-the-badge)
+![Socket.io](https://img.shields.io/badge/Socket.io-black?style=for-the-badge&logo=socket.io&badgeColor=010101)
+![Nginx](https://img.shields.io/badge/nginx-%23009639.svg?style=for-the-badge&logo=nginx&logoColor=white)
 ![Ncloud](https://img.shields.io/badge/Ncloud-1EC800?style=for-the-badge&logo=naver&logoColor=white)
 
-DB 미정
-ORM 미정
-![MySQL](https://img.shields.io/badge/mysql-%2300f.svg?style=for-the-badge&logo=mysql&logoColor=white)
-![Postgres](https://img.shields.io/badge/postgres-%23316192.svg?style=for-the-badge&logo=postgresql&logoColor=white)
-![Redis](https://img.shields.io/badge/redis-%23DD0031.svg?style=for-the-badge&logo=redis&logoColor=white)
-![Sequelize](https://img.shields.io/badge/Sequelize-52B0E7?style=for-the-badge&logo=Sequelize&logoColor=white)
+<br>
+
+## 기술 스택 선택 이유
+1. Vite  
+CRA와 비교하여 빌드 속도가 월등히 빠르기 때문에 생산성 측면에서 좋다고 생각했기 때문에 선택
+
+2. Emotion  
+component화 되어 태그명을 알 수 없는 것이 불편하게 느껴졌고, css props를 결합해서 선택적 스타일링을 사용하기 위해서 선택
+
+3. TypeScript  
+컴파일 단계에서 오류를 확인할 수 있기 때문에 신뢰성 있는 프로젝트 진행이 가능할 것이라고 판단하여 선택
+
+4. Phaser   
+npm 트렌드 확인 결과 고려하던 PixiJs보다 사용량이 우세했고, 게임 개발에 최적화 되어있다고 판단하여 선택
+
+5. NestJs   
+일관성있는 Backend 구조를 구성할 수 있으며, 아키텍처가 통일되어 서로 작성한 코드의 구조를 쉽게 파악할 수 있기 때문에 선택
+
+6. Postgres    
+SNS 특성상 관계된 데이터 관리 때문에 RDB를 사용하고자 mysql, Postgres를 후보로 두었는데 사용 경험이 없는 Postgres를 경험해보고자 선택
+
+7. TypeOrm   
+NestJs와 함께 사용할 때 NestJs Docs에 설명이 잘 되어있고, 구글 검색량도 많았기 때문에 처음 사용해보는 입장에서 보다 사용하기 수월하다고 판단하여 선택
