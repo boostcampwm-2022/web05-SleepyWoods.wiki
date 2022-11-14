@@ -1,6 +1,5 @@
 ## 2주차
 [backlog 바로가기](https://docs.google.com/spreadsheets/d/1Gx4TyxFAbkOBsorWa26_AVMOk_UOJVQfh1wE_xPrXwg/edit#gid=0)
-<google-sheets-html-origin><style type="text/css"><!--td {border: 1px solid #cccccc;}br {mso-data-placement:same-cell;}--></style>
 
 ID | 기능명 | ID | 기능명 | ID | 기능명 | 특이사항 기입 | 상, 중, 하
 -- | -- | -- | -- | -- | -- | -- | --
