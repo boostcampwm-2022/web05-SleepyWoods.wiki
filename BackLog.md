@@ -1,5 +1,5 @@
 ## 2주차
-[backlog 바로가기](https://docs.google.com/spreadsheets/d/1Gx4TyxFAbkOBsorWa26_AVMOk_UOJVQfh1wE_xPrXwg/edit#gid=0)
+[BackLog 바로가기](https://docs.google.com/spreadsheets/d/1Gx4TyxFAbkOBsorWa26_AVMOk_UOJVQfh1wE_xPrXwg/edit#gid=0)
 
 ID | 기능명 | ID | 기능명 | ID | 기능명 | 특이사항 기입 | 상, 중, 하
 -- | -- | -- | -- | -- | -- | -- | --
@@ -23,9 +23,10 @@ ID | 기능명 | ID | 기능명 | ID | 기능명 | 특이사항 기입 | 상, �
   |   |   |   | 322 | 캐릭터 방향 |   | 상
   |   | 330 | 캐릭터 이동 | 331 | 방향키 이동 |   | 상
   |   |   |   | 332 | 에셋 추가 |   | 상
-  |   | 340 | 채팅 | 341 | 마크업 & 스타일링 |   | 상
-  |   |   |   | 342 | 소켓 통신 |   | 상
-  |   |   |   | 343 | DB | 조회 및 추가 | 상
+  |   | 340 | 채팅 | 341 | 소켓 통신 |   | 상
+  |   |   |   | 342 | DB | 조회 및 추가 | 상
   |   | 350 | 부가 효과 | 351 | 크리스마스 음악 |   | 중
   |   |   |   | 352 | 눈 내리기 효과 |   | 하
+
+
 
