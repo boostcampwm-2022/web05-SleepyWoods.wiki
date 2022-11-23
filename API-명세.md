@@ -87,6 +87,81 @@
     ```
     
 
+## 인증
+
+- `GET` `/user/auth` 로 요청 시 Guards 로 토큰 인증 확인.
+    
+    ### 요청
+    
+    - `DELETE` `/user`
+    
+    ### 응답
+    
+    - `nickname`과 `characterName` 반환
+    - 성공 (200)
+    
+    ```
+    {
+        "nickname": "stouter",
+        "characterName": "cat"
+    }
+    ```
+    
+    - 실패
+    
+    ```tsx
+    {
+        "statusCode": 401,
+        "message": "Unauthorized"
+    }
+    ```
+    
+
+## 유저데이터 변경 (닉네임, 캐릭터 변경)
+
+- `**signup` API 와 동일**
+- jwt payload 확인 및 재생성
+    
+    ### 요청
+    
+    - `POST` `/user` 로 signupData 객체 전송 필수,
+    
+    ```
+    {
+       signupData : {
+          nickname : string
+          characterName : string
+       }
+    }
+    ```
+    
+    ### 응답
+    
+    - 성공 (200)
+    
+    ```
+    "회원가입 완료!!"
+    ```
+    
+    - 실패 (400)
+    
+    ```
+    {
+        "statusCode": 400,
+        "message": [
+            "특수문자는 불가합니다.",
+            "nickname must be shorter than or equal to 12 characters",
+            "nickname must be longer than or equal to 4 characters",
+            "nickname must be a string",
+            "nickname should not be empty",
+            "characterName must be a string",
+            "characterName should not be empty"
+        ],
+        "error": "Bad Request"
+    }
+    ```
+    
+
 # 🧑‍🤝‍🧑 친구 기능
 
 ## 팔로우 목록 조회
