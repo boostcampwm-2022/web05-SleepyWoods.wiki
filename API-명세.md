@@ -1,5 +1,3 @@
-# 
-
 # 😀 User
 
 ## 로그인
@@ -159,7 +157,11 @@
     ### 응답
     
     - 성공 (200)
-    `"팔로우 취소 성공"`
+    
+    ```tsx
+    "팔로우 성공"
+    ```
+    
     - 실패 (404)
     
     ```tsx
@@ -171,16 +173,183 @@
     ```
     
 
+# 👨‍👩‍👧‍👦 공유 (SleepyBoard)
+
+## 게시글 조회
+
+- 내가 Following 한 유저들의 게시글만 불러오기. (최신순)
+    
+    ### 요청
+    
+    - `GET` `/board` 로 요청
+    
+    ### 응답
+    
+    - 성공 (200)
+    
+    ```tsx
+    [
+        {
+            "id": 2,
+            "nickname": "stouter",
+            "content": "너무 좋아요",
+            "category": "fishing",
+            "created_at": "2022-11-23T13:57:44.356Z"
+        },
+        {
+            "id": 1,
+            "nickname": "stouter",
+            "content": "너무 좋아요",
+            "category": "lifencut",
+            "created_at": "2022-11-23T13:49:51.475Z"
+        }
+    ]
+    ```
+    
+    ```tsx
+    [] // 팔로잉 유저 없음 || 팔로잉 유저들 게시글 없음
+    ```
+    
+
+## 게시글 작성
+
+- 게임 혹은 서비스 중 공유하기 버튼으로 요청
+    
+    ### 요청
+    
+    - `POST` `/board` 로 `articleData` 와 함께 요청
+    
+    ```tsx
+    {
+    	articleData : {
+    		content : string,
+    		category : string // ("fishing" | "lifencut")
+    	}
+    }
+    ```
+    
+    ### 응답
+    
+    - 성공 (200)
+    
+    ```tsx
+    "**글 작성 성공"**
+    ```
+    
+    - 실패 (400)
+    
+    ```tsx
+    {
+        "statusCode": 400,
+        "message": [
+            "content must be shorter than or equal to 36 characters",
+            "content must be a string",
+            "content should not be empty",
+            "category must be shorter than or equal to 36 characters",
+            "category must be a string",
+            "category should not be empty"
+        ],
+        "error": "Bad Request"
+    }
+    ```
+    
+
+## 게시글 삭제
+
+- 내가 작성한 글만 삭제 가능
+    
+    ### 요청
+    
+    - `DELETE` `/board/{articleId}`
+    
+    ### 응답
+    
+    - 성공 (200)
+    
+    ```tsx
+    // 내 게시글일 때
+    "삭제처리 되었습니다."
+    ```
+    
+    - 실패 (401)
+    
+    ```tsx
+    { // 내 게시글이 아닐 때,
+        "statusCode": 401,
+        "message": "삭제 권한이 없습니다.",
+        "error": "Unauthorized"
+    }
+    ```
+    
+
+## 게시글 좋아요
+
+- 게시글에 좋아요 버튼으로 API 요청
+    
+    ### 요청
+    
+    - `PUT` `/board/like/{articleId}`
+    
+    ### 응답
+    
+    - 성공 (200)
+    
+    ```tsx
+    "좋아요 성공"
+    ```
+    
+    - 실패
+    
+    ```tsx
+    // 이미 좋아요 눌렀을 때,
+    {
+        "statusCode": 406,
+        "message": "이미 좋아요를 누르셨습니다.",
+        "error": "Not Acceptable"
+    }
+    ```
+    
+    ```tsx
+    // 없는 게시글을 좋아요 눌렀을 때,
+    {
+        "statusCode": 404,
+        "message": "해당하는 게시글이 없습니다.",
+        "error": "Not Found"
+    }
+    ```
+    
+
+## 게시글에 좋아요 취소
+
+- 게시글에 좋아요 해체 버튼으로 API 요청
+    
+    ### 요청
+    
+    - `DELETE` `/board/like/{articleId}`
+    
+    ### 응답
+    
+    - 성공 (200)
+    
+    ```tsx
+    "좋아요 취소 성공"
+    ```
+    
+    - 실패
+    
+    ```tsx
+    // 이미 좋아요 눌렀을 때, 없는 게시글의 좋아요를 취소할 때
+    {
+        "statusCode": 406,
+        "message": "이미 처리되었습니다.",
+        "error": "Not Acceptable"
+    }
+    ```
+    
+
 ## 🎮 Interface
 
 - [PATCH] 캐릭터 변경
 - [PATCH] 닉네임 변경
 - [GET] 친구 목록 조회
 - [DELETE] 친구 삭제
-
-## 👨‍👩‍👧‍👦 공유
-
-- [GET] 기록 공유 전체 조회
-- [POST] 기록 공유 작성
-- [DELETE] 기록 공유 삭제
-- [POST] 좋아요 토글
