@@ -49,7 +49,7 @@
 - `GET` `/user/logout` 요청 시 AccessToken 만료.
 
    ### 요청
-   - `GET` `/user/logout
+   - `GET` `/user/logout`
 
    ### 응답
    - 성공 (200)
