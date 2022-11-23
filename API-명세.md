@@ -11,38 +11,38 @@
 ## 회원가입
 - jwt payload 확인 및 재생성
 
-### 요청
-- `POST` `/user` 로 signupData 객체 전송 필수,
-```
-{
-   signupData : {
-      nickname : string
-      characterName : string
+   ### 요청
+   - `POST` `/user` 로 signupData 객체 전송 필수,
+   ```
+   {
+      signupData : {
+         nickname : string
+         characterName : string
+      }
    }
-}
-``` 
-### 응답
-- 성공 (200)
-```
-"OK"
-```
+   ``` 
+   ### 응답
+   - 성공 (200)
+   ```
+   "OK"
+   ```
 
-- 실패 (400)
-```
-{
-    "statusCode": 400,
-    "message": [
-        "특수문자는 불가합니다.",
-        "nickname must be shorter than or equal to 12 characters",
-        "nickname must be longer than or equal to 4 characters",
-        "nickname must be a string",
-        "nickname should not be empty",
-        "characterName must be a string",
-        "characterName should not be empty"
-    ],
-    "error": "Bad Request"
-}
-```
+   - 실패 (400)
+   ```
+   {
+       "statusCode": 400,
+       "message": [
+           "특수문자는 불가합니다.",
+           "nickname must be shorter than or equal to 12 characters",
+           "nickname must be longer than or equal to 4 characters",
+           "nickname must be a string",
+           "nickname should not be empty",
+           "characterName must be a string",
+           "characterName should not be empty"
+       ],
+       "error": "Bad Request"
+   }
+   ```
 
 
 - [GET] 로그아웃
