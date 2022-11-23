@@ -1,3 +1,5 @@
+# 
+
 # 😀 User
 
 ## 로그인
@@ -91,61 +93,94 @@
 
 ## 팔로우 목록 조회
 
-### 요청
-
-- `GET` `/friendship`
-
-### 응답
-
-- 성공 (200)
-
-```
-[ // 팔로잉 2명
-    {
-        "nickname": "hungjin",
-        "characterName": "lion"
-    },
-    {
-        "nickname": "hj",
-        "characterName": "lion"
-    }
-]
-```
-
-```
- []// 팔로잉 0명
-```
+- 내가 팔로잉 중인 사람들의 목록 반환.
+    
+    ### 요청
+    
+    - `GET` `/friendship`
+    
+    ### 응답
+    
+    - 성공 (200)
+    
+    ```
+    [ // 팔로잉 2명
+        {
+            "nickname": "hungjin",
+            "characterName": "lion"
+        },
+        {
+            "nickname": "hj",
+            "characterName": "lion"
+        }
+    ]
+    ```
+    
+    ```
+     []// 팔로잉 0명
+    ```
+    
 
 ### 닉네임으로 팔로우 신청
-  - API `PUT` `/friendship/{상대닉네임}`
- - 성공 (200)
- ```"팔로우 성공"```
- - 실패 (404)
-   ```
-   {
-        "statusCode": 404,
-        "message": "이미 팔로우한 유저입니다.",
-        "error": "Not Found"
-   }
-   ```
+
+- `PUT` `/friendship/{상대닉네임}` 으로 요청
+    
+    ### 요청
+    
+    - `PUT` `/friendship/{상대닉네임}`
+    
+    ### 응답
+    
+    - 성공 (200)
+    
+    ```tsx
+    "팔로우 성공"
+    ```
+    
+    - 실패 (404)
+    
+    ```
+    {
+         "statusCode": 404,
+         "message": "이미 팔로우한 유저입니다.",
+         "error": "Not Found"
+    }
+    ```
+    
 
 ### 닉네임으로 팔로우 취소
-   - API `DELETE` `/friendship/{상대닉네임}` 
-   - 성공 (200)
-   ```"팔로우 취소 성공"```
-   - 실패 (200)
-   ```"팔로우 목록에 없는 유저"```
 
+- `DELETE` `/friendship/{상대닉네임}` 으로 요청
+    
+    ### 요청
+    
+    - `DELETE` `/friendship/{상대닉네임}`
+    
+    ### 응답
+    
+    - 성공 (200)
+    `"팔로우 취소 성공"`
+    - 실패 (404)
+    
+    ```tsx
+    {
+        "statusCode": 404,
+        "message": "팔로우 취소 실패",
+        "error": "Not Found"
+    }
+    ```
+    
 
 ## 🎮 Interface
+
 - [PATCH] 캐릭터 변경
 - [PATCH] 닉네임 변경
 - [GET] 친구 목록 조회
 - [DELETE] 친구 삭제
 
 ## 👨‍👩‍👧‍👦 공유
+
 - [GET] 기록 공유 전체 조회
 - [POST] 기록 공유 작성
 - [DELETE] 기록 공유 삭제
 - [POST] 좋아요 토글
-
