@@ -1,6 +1,7 @@
 # 😀 User
 
 ## 로그인
+
 - 소셜 로그인
 - `GET` `/user/login?social=${'naver' | 'kakao' | 'google'}`로 해당 페이지로 이동 후 인증 진행.
 - Redirection 문제 때문에 `axios` 가 아닌 `anchor` 태그 사용 권장.
@@ -8,95 +9,112 @@
 - DB 확인 후 미가입자 인 경우 signup 페이지로 이동.
 
 ## 회원가입
+
 - jwt payload 확인 및 재생성
-
-   ### 요청
-   - `POST` `/user` 로 signupData 객체 전송 필수,
-   ```
-   {
-      signupData : {
-         nickname : string
-         characterName : string
-      }
-   }
-   ``` 
-   ### 응답
-   - 성공 (200)
-   ```
-   "회원가입 완료!!"
-   ```
-
-   - 실패 (400)
-   ```
-   {
-       "statusCode": 400,
-       "message": [
-           "특수문자는 불가합니다.",
-           "nickname must be shorter than or equal to 12 characters",
-           "nickname must be longer than or equal to 4 characters",
-           "nickname must be a string",
-           "nickname should not be empty",
-           "characterName must be a string",
-           "characterName should not be empty"
-       ],
-       "error": "Bad Request"
-   }
-   ```
-
+    
+    ### 요청
+    
+    - `POST` `/user` 로 signupData 객체 전송 필수,
+    
+    ```
+    {
+       signupData : {
+          nickname : string
+          characterName : string
+       }
+    }
+    ```
+    
+    ### 응답
+    
+    - 성공 (200)
+    
+    ```
+    "회원가입 완료!!"
+    ```
+    
+    - 실패 (400)
+    
+    ```
+    {
+        "statusCode": 400,
+        "message": [
+            "특수문자는 불가합니다.",
+            "nickname must be shorter than or equal to 12 characters",
+            "nickname must be longer than or equal to 4 characters",
+            "nickname must be a string",
+            "nickname should not be empty",
+            "characterName must be a string",
+            "characterName should not be empty"
+        ],
+        "error": "Bad Request"
+    }
+    ```
+    
 
 ## 로그아웃
+
 - `GET` `/user/logout` 요청 시 AccessToken 만료.
-
-   ### 요청
-   - `GET` `/user/logout`
-
-   ### 응답
-   - 성공 (200)
-   ```
-      "로그아웃 되었습니다."
-   ```
-
-
+    
+    ### 요청
+    
+    - `GET` `/user/logout`
+    
+    ### 응답
+    
+    - 성공 (200)
+    
+    ```
+    "로그아웃 되었습니다."
+    ```
+    
 
 ## 회원탈퇴
+
 - `DELETE` `/user` 로 요청 시 Guards 로 토큰 인증 확인.
 - 토큰이 인증되었다면, DB에서 해당 유저 제거.
+    
+    ### 요청
+    
+    - `DELETE` `/user`
+    
+    ### 응답
+    
+    - 성공 (200)
+    
+    ```
+    "캐릭터가 삭제 되었습니다."
+    ```
+    
 
-   ### 요청
-   - `DELETE` `/user`
-
-   ### 응답
-   - 성공 (200)
-   ```
-      "캐릭터가 삭제 되었습니다."
-   ```
-
-# 🧑‍🤝‍🧑  친구 기능
+# 🧑‍🤝‍🧑 친구 기능
 
 ## 팔로우 목록 조회
-   - API `GET` `/friendship`
-   - 결과 (노출되는 자료들은 사용게 맞게 축소시킬 예정)
-   ```
-    [{ // 팔로잉 2명
-        "id": "2526670883",
+
+### 요청
+
+- `GET` `/friendship`
+
+### 응답
+
+- 성공 (200)
+
+```
+[ // 팔로잉 2명
+    {
         "nickname": "hungjin",
-        "characterName": "lion",
-        "social": "kakao",
-        "created_at": "2022-11-15",
-        "deleted": false
+        "characterName": "lion"
     },
     {
-        "id": "IZI_1Wzwhqblu0A4KA_TCrtkl4mM55Qstc_FDKMv_sY",
         "nickname": "hj",
-        "characterName": "lion",
-        "social": "naver",
-        "created_at": "2022-11-15",
-        "deleted": false
-    }]
-   ```
-   ```
-    []// 팔로잉 0명
-   ```
+        "characterName": "lion"
+    }
+]
+```
+
+```
+ []// 팔로잉 0명
+```
 
 ### 닉네임으로 팔로우 신청
   - API `PUT` `/friendship/{상대닉네임}`
