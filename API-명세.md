@@ -50,6 +50,12 @@
         "error": "Bad Request"
     }
     ```
+    ```
+       { // 토큰이 없는 경우
+          "statusCode": 401,
+          "message": "Unauthorized"
+       }
+    ```
     
 
 ## 로그아웃
