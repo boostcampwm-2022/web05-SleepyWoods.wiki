@@ -9,6 +9,9 @@
 - 음성, 화상, 텍스트 채팅이 가능해요!
 - 기록을 세우고 공유하세요!
 
+<img src="https://user-images.githubusercontent.com/97016022/203822737-25dedf14-d617-469b-985f-6586b402aab3.png" width=1000></img>
+
+
 <br>
 
 # 👨‍👩‍👧‍👦 팀원 소개 
