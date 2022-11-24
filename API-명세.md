@@ -33,10 +33,10 @@
     "회원가입 완료!!"
     ```
     
-    - 실패 (400)
+    - 실패
     
     ```
-    {
+    { // body 형식 오류
         "statusCode": 400,
         "message": [
             "특수문자는 불가합니다.",
@@ -55,6 +55,13 @@
           "statusCode": 401,
           "message": "Unauthorized"
        }
+    ```
+    ```
+    { //닉네임이 중복되는 경우
+        "statusCode": 406,
+        "message": "닉네임이 중복됩니다.",
+        "error": "Not Acceptable"
+    }
     ```
     
 
