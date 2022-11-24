@@ -63,6 +63,13 @@
         "error": "Not Acceptable"
     }
     ```
+    ```
+    { // 제공하지 않는 캐릭터를 넣었을 경우.
+        "statusCode": 400,
+        "message": "nohair2 can't be the character name.",
+        "error": "Bad Request"
+    }
+    ```
     
 
 ## 로그아웃
