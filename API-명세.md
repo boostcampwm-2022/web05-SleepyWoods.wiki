@@ -23,6 +23,7 @@
           characterName : string
        }
     }
+    
     ```
     
     ### 응답
@@ -31,6 +32,7 @@
     
     ```
     "회원가입 완료!!"
+    
     ```
     
     - 실패
@@ -49,26 +51,33 @@
         ],
         "error": "Bad Request"
     }
+    
     ```
+    
     ```
        { // 토큰이 없는 경우
           "statusCode": 401,
           "message": "Unauthorized"
        }
+    
     ```
+    
     ```
     { //닉네임이 중복되는 경우
         "statusCode": 406,
         "message": "닉네임이 중복됩니다.",
         "error": "Not Acceptable"
     }
+    
     ```
+    
     ```
     { // 제공하지 않는 캐릭터를 넣었을 경우.
         "statusCode": 400,
         "message": "nohair2 can't be the character name.",
         "error": "Bad Request"
     }
+    
     ```
     
 
@@ -86,6 +95,7 @@
     
     ```
     "로그아웃 되었습니다."
+    
     ```
     
 
@@ -104,6 +114,7 @@
     
     ```
     "캐릭터가 삭제 되었습니다."
+    
     ```
     
 
@@ -125,21 +136,23 @@
         "nickname": "stouter",
         "characterName": "cat"
     }
+    
     ```
     
     - 실패
     
-    ```tsx
+    ```
     {
         "statusCode": 401,
         "message": "Unauthorized"
     }
+    
     ```
     
 
 ## 유저데이터 변경 (닉네임, 캐릭터 변경)
 
-- `**signup` API 와 동일**
+- `*signup` API 와 동일**
 - jwt payload 확인 및 재생성
     
     ### 요청
@@ -153,6 +166,7 @@
           characterName : string
        }
     }
+    
     ```
     
     ### 응답
@@ -161,6 +175,7 @@
     
     ```
     "회원가입 완료!!"
+    
     ```
     
     - 실패 (400)
@@ -179,12 +194,13 @@
         ],
         "error": "Bad Request"
     }
+    
     ```
     
 
 # 🧑‍🤝‍🧑 친구 기능
 
-## 팔로우 목록 조회
+## 팔로잉 목록 조회
 
 - 내가 팔로잉 중인 사람들의 목록 반환.
     
@@ -207,10 +223,12 @@
             "characterName": "lion"
         }
     ]
+    
     ```
     
     ```
      []// 팔로잉 0명
+    
     ```
     
 
@@ -226,8 +244,9 @@
     
     - 성공 (200)
     
-    ```tsx
+    ```
     "팔로우 성공"
+    
     ```
     
     - 실패 (404)
@@ -238,6 +257,7 @@
          "message": "이미 팔로우한 유저입니다.",
          "error": "Not Found"
     }
+    
     ```
     
 
@@ -253,18 +273,20 @@
     
     - 성공 (200)
     
-    ```tsx
+    ```
     "팔로우 성공"
+    
     ```
     
     - 실패 (404)
     
-    ```tsx
+    ```
     {
         "statusCode": 404,
         "message": "팔로우 취소 실패",
         "error": "Not Found"
     }
+    
     ```
     
 
@@ -282,7 +304,7 @@
     
     - 성공 (200)
     
-    ```tsx
+    ```
     [
         {
             "id": 2,
@@ -299,10 +321,12 @@
             "created_at": "2022-11-23T13:49:51.475Z"
         }
     ]
+    
     ```
     
-    ```tsx
+    ```
     [] // 팔로잉 유저 없음 || 팔로잉 유저들 게시글 없음
+    
     ```
     
 
@@ -314,26 +338,28 @@
     
     - `POST` `/board` 로 `articleData` 와 함께 요청
     
-    ```tsx
+    ```
     {
     	articleData : {
     		content : string,
     		category : string // ("fishing" | "lifencut")
     	}
     }
+    
     ```
     
     ### 응답
     
     - 성공 (200)
     
-    ```tsx
+    ```
     "글 작성 성공"
+    
     ```
     
     - 실패 (400)
     
-    ```tsx
+    ```
     {
         "statusCode": 400,
         "message": [
@@ -346,6 +372,7 @@
         ],
         "error": "Bad Request"
     }
+    
     ```
     
 
@@ -361,19 +388,21 @@
     
     - 성공 (200)
     
-    ```tsx
+    ```
     // 내 게시글일 때
     "삭제처리 되었습니다."
+    
     ```
     
     - 실패 (401)
     
-    ```tsx
+    ```
     { // 내 게시글이 아닐 때,
         "statusCode": 401,
         "message": "삭제 권한이 없습니다.",
         "error": "Unauthorized"
     }
+    
     ```
     
 
@@ -389,28 +418,31 @@
     
     - 성공 (200)
     
-    ```tsx
+    ```
     "좋아요 성공"
+    
     ```
     
     - 실패
     
-    ```tsx
+    ```
     // 이미 좋아요 눌렀을 때,
     {
         "statusCode": 406,
         "message": "이미 좋아요를 누르셨습니다.",
         "error": "Not Acceptable"
     }
+    
     ```
     
-    ```tsx
+    ```
     // 없는 게시글을 좋아요 눌렀을 때,
     {
         "statusCode": 404,
         "message": "해당하는 게시글이 없습니다.",
         "error": "Not Found"
     }
+    
     ```
     
 
@@ -426,23 +458,165 @@
     
     - 성공 (200)
     
-    ```tsx
+    ```
     "좋아요 취소 성공"
+    
     ```
     
     - 실패
     
-    ```tsx
+    ```
     // 이미 좋아요 눌렀을 때, 없는 게시글의 좋아요를 취소할 때
     {
         "statusCode": 406,
         "message": "이미 처리되었습니다.",
         "error": "Not Acceptable"
     }
+    
     ```
     
 
-## 🎮 Interface
+# 💬 채팅
+
+## 채팅방 목록 불러오기
+
+- 내가 속해있는 채팅방 목록을 불러오기
+    
+    ### 요청
+    
+    - `GET` `/chat/roomList`
+    - 쿠키에 `accessToken` 필요
+    
+    ### 응답
+    
+    - 성공 (200)
+    
+    ```
+    [
+        {
+            "roomId": 2,   // 채팅방 고유 번호
+            "unreadCount": 0,  // 내가 읽지 않은 메시지 (새 메시지)
+            "targetUserId": "9B8X7YWtA0XlNTBzCItRGmLlUKBYkHdshMPqtsE7sWE" //상대방 유저 id
+        },
+        {
+            "roomId": 1,
+            "unreadCount": 0,
+            "targetUserId": "IZI_1Wzwhqblu0A4KA_TCrtkl4mM55Qstc_FDKMv_sY"
+        }
+    ]
+    ```
+    
+    - 실패 (401)
+    
+    ```
+    { // accessToken 권한 없을 때,
+        "statusCode": 401,
+        "message": "Unauthorized"
+    }
+    ```
+    
+
+## 채팅 내용 불러오기
+
+- 내가 속해있는 채팅방의 채팅 내용을 불러오기
+    
+    ### 요청
+    
+    - `GET` `/chat/content?targetUserId={상대방 userId}`
+        - Query 필수.
+    - 쿠키에 `accessToken` 필요
+    
+    ### 응답
+    
+    - 성공(200)
+        - 채팅 내용들 전부 전송.
+    
+    ```jsx
+    [
+        {
+            "id": 29, // 해당 채팅방 내, chat 고유 id
+            "roomId": 1, // 해당 채팅방 고유 id
+            "timestamp": "2022-11-29T16:11:09.304Z", // 보낸 시각
+            "message": "감자 감자의 감자 감자의 감자", // 메시지 내용
+            "senderId": "IZI_1Wzwhqblu0A4KA_TCrtkl4mM55Qstc_FDKMv_sY" // 보낸 사람 id
+        },
+        {
+            "id": 30,
+            "roomId": 1,
+            "timestamp": "2022-11-29T16:11:09.304Z",
+            "message": "답장입니다",
+            "senderId": "Z-NVwpPpbw7oOjHEn-CYEZ8V9nU3P9IIChz_9PuuVak"
+        },
+        {
+            "id": 31,
+            "roomId": 1,
+            "timestamp": "2022-11-29T16:11:09.304Z",
+            "message": "답장입니다2",
+            "senderId": "Z-NVwpPpbw7oOjHEn-CYEZ8V9nU3P9IIChz_9PuuVak"
+        },]
+    ```
+    
+    - 실패 (401)
+    
+    ```
+    { // accessToken 권한 없을 때,
+        "statusCode": 401,
+        "message": "Unauthorized"
+    }
+    ```
+    
+
+## 채팅 내용 불러오기
+
+- 내가 속해있는 채팅방의 채팅 내용을 불러오기
+    
+    ### 요청
+    
+    - `GET` `/chat/content?targetUserId={상대방 userId}`
+        - Query 필수.
+    - 쿠키에 `accessToken` 필요
+    
+    ### 응답
+    
+    - 성공(200)
+        - 채팅 내용들 전부 전송.
+    
+    ```jsx
+    [
+        {
+            "id": 29, // 해당 채팅방 내, chat 고유 id
+            "roomId": 1, // 해당 채팅방 고유 id
+            "timestamp": "2022-11-29T16:11:09.304Z", // 보낸 시각
+            "message": "감자 감자의 감자 감자의 감자", // 메시지 내용
+            "senderId": "IZI_1Wzwhqblu0A4KA_TCrtkl4mM55Qstc_FDKMv_sY" // 보낸 사람 id
+        },
+        {
+            "id": 30,
+            "roomId": 1,
+            "timestamp": "2022-11-29T16:11:09.304Z",
+            "message": "답장입니다",
+            "senderId": "Z-NVwpPpbw7oOjHEn-CYEZ8V9nU3P9IIChz_9PuuVak"
+        },
+        {
+            "id": 31,
+            "roomId": 1,
+            "timestamp": "2022-11-29T16:11:09.304Z",
+            "message": "답장입니다2",
+            "senderId": "Z-NVwpPpbw7oOjHEn-CYEZ8V9nU3P9IIChz_9PuuVak"
+        },]
+    ```
+    
+    - 실패 (401)
+    
+    ```
+    { // accessToken 권한 없을 때,
+        "statusCode": 401,
+        "message": "Unauthorized"
+    }
+    ```
+    
+
+🎮 Interface
 
 - [PATCH] 캐릭터 변경
 - [PATCH] 닉네임 변경
