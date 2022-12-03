@@ -266,20 +266,6 @@
     ```
     
     ```
-    [ // 해당 이름으로 시작하는 유저 1
-        {
-            "id": "9B8X7YWtA0XlNTBzCItRGmLlUKBYkHdshMPqtsE7sWE",
-            "nickname": "ktmihs",
-            "characterName": "curlyhair",
-            "social": "naver",
-            "created_at": "2022-11-29",
-            "deleted": false
-        }
-    ]
-    
-    ```
-    
-    ```
     // 해당 이름으로 시작하는 유저 x
     []
     
@@ -288,10 +274,18 @@
     - 실패 (404)
     
     ```
-    {
+    { // Query 오류
          "statusCode": 404,
-         "message": "이미 팔로우한 유저입니다.",
+         "message": "해당 nickname으로 시작하는 유저들이 없습니다.",
          "error": "Not Found"
+    }
+    
+    ```
+    
+    ```
+    { // 토큰 x
+        "statusCode": 401,
+        "message": "Unauthorized"
     }
     
     ```
