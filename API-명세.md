@@ -377,6 +377,7 @@
             "nickname": "stouter",
             "content": "너무 좋아요",
             "category": "fishing",
+            "liked": true,
             "created_at": "2022-11-23T13:57:44.356Z"
         },
         {
@@ -384,6 +385,7 @@
             "nickname": "stouter",
             "content": "너무 좋아요",
             "category": "lifencut",
+            "liked": false,
             "created_at": "2022-11-23T13:49:51.475Z"
         }
     ]
