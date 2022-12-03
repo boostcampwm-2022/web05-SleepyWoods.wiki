@@ -152,7 +152,7 @@
 
 ## 유저데이터 변경 (닉네임, 캐릭터 변경)
 
-- `*signup` API 와 동일**
+- `signup` API 와 동일**
 - jwt payload 확인 및 재생성
     
     ### 요청
@@ -228,6 +228,71 @@
     
     ```
      []// 팔로잉 0명
+    
+    ```
+    
+
+## 닉네임으로 시작하는 유저 목록 검색하기
+
+- `GET` `/friendship/{시작닉네임}` 으로 요청
+    
+    ### 요청
+    
+    - `GET` `/friendship/{시작닉네임}`
+    
+    ### 응답
+    
+    - 성공 (200) - 항상 배열 형식으로 반환
+    
+    ```
+    [ // 해당 이름으로 시작하는 유저 2
+        {
+            "id": "1NJfqr-aPPEfIJPIvFNd6OzG8qFqTUSRNbT7bxM24R0",
+            "nickname": "jongbin",
+            "characterName": "curlyhair",
+            "social": "naver",
+            "created_at": "2022-11-29",
+            "deleted": false
+        },
+        {
+            "id": "Z-NVwpPpbw7oOjHEn-CYEZ8V9nU3P9IIChz_9PuuVak",
+            "nickname": "j002",
+            "characterName": "mophair",
+            "social": "naver",
+            "created_at": "2022-11-29",
+            "deleted": false
+        }
+    ]
+    ```
+    
+    ```
+    [ // 해당 이름으로 시작하는 유저 1
+        {
+            "id": "9B8X7YWtA0XlNTBzCItRGmLlUKBYkHdshMPqtsE7sWE",
+            "nickname": "ktmihs",
+            "characterName": "curlyhair",
+            "social": "naver",
+            "created_at": "2022-11-29",
+            "deleted": false
+        }
+    ]
+    
+    ```
+    
+    ```
+    // 해당 이름으로 시작하는 유저 x
+    []
+    
+    ```
+    
+    - 실패 (404)
+    
+    ```
+    {
+         "statusCode": 404,
+         "message": "이미 팔로우한 유저입니다.",
+         "error": "Not Found"
+    }
     
     ```
     
@@ -504,6 +569,7 @@
             "targetUserId": "IZI_1Wzwhqblu0A4KA_TCrtkl4mM55Qstc_FDKMv_sY"
         }
     ]
+    
     ```
     
     - 실패 (401)
@@ -513,6 +579,7 @@
         "statusCode": 401,
         "message": "Unauthorized"
     }
+    
     ```
     
 
@@ -531,7 +598,7 @@
     - 성공(200)
         - 채팅 내용들 전부 전송.
     
-    ```jsx
+    ```
     [
         {
             "id": 29, // 해당 채팅방 내, chat 고유 id
@@ -554,6 +621,7 @@
             "message": "답장입니다2",
             "senderId": "Z-NVwpPpbw7oOjHEn-CYEZ8V9nU3P9IIChz_9PuuVak"
         },]
+    
     ```
     
     - 실패 (401)
@@ -563,6 +631,7 @@
         "statusCode": 401,
         "message": "Unauthorized"
     }
+    
     ```
     
 
@@ -581,7 +650,7 @@
     - 성공(200)
         - 채팅 내용들 전부 전송.
     
-    ```jsx
+    ```
     [
         {
             "id": 29, // 해당 채팅방 내, chat 고유 id
@@ -604,6 +673,7 @@
             "message": "답장입니다2",
             "senderId": "Z-NVwpPpbw7oOjHEn-CYEZ8V9nU3P9IIChz_9PuuVak"
         },]
+    
     ```
     
     - 실패 (401)
@@ -613,6 +683,7 @@
         "statusCode": 401,
         "message": "Unauthorized"
     }
+    
     ```
     
 
