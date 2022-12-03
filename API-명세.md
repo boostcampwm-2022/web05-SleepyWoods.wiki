@@ -214,12 +214,14 @@
     
     ```
     [ // 팔로잉 2명
-        {
+        {  
+            "userId": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
             "nickname": "hungjin",
             "characterName": "lion"
         },
         {
-            "nickname": "hj",
+            "userId": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+            "nickname": "hungjin",
             "characterName": "lion"
         }
     ]
@@ -304,7 +306,12 @@
     - 성공 (200)
     
     ```
-    "팔로우 성공"
+    팔로우한 유저의 유저데이터
+    {
+         "userId": "ABCDEFGHIJHLMNOPQRSTUVWXYZ",
+         "nickname": "usernicknameSample",
+         "characterName": "mophair"
+    }
     
     ```
     
@@ -333,7 +340,7 @@
     - 성공 (200)
     
     ```
-    "팔로우 성공"
+    "팔로우 취소 성공"
     
     ```
     
