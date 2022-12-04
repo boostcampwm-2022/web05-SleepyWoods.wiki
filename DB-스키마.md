@@ -2,4 +2,4 @@
 
 [DB 바로가기](https://app.quickdatabasediagrams.com/#/d/Or1H1u)
 
-![QuickDBD-Free Diagram](https://user-images.githubusercontent.com/97016022/203831467-76c048f3-0cce-47e7-bacf-8e8170caa978.png)
+<img width="997" alt="image" src="https://user-images.githubusercontent.com/65952531/205480440-1ba7cda1-3fbc-4608-acde-7b459dc4012c.png">
