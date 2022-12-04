@@ -559,23 +559,30 @@
     
     - 성공 (200)
     
-    ```
-    [
-        {
-            "roomId": 2,   // 채팅방 고유 번호
-            "unreadCount": 0,  // 내가 읽지 않은 메시지 (새 메시지)
-            "targetUserId": "9B8X7YWtA0XlNTBzCItRGmLlUKBYkHdshMPqtsE7sWE" //상대방 유저 id
-        },
-        {
-            "roomId": 1,
-            "unreadCount": 0,
-            "targetUserId": "IZI_1Wzwhqblu0A4KA_TCrtkl4mM55Qstc_FDKMv_sY"
+     ```javascript
+     [
+      {
+        // socket -  chatRoomEntered 이벤트로 인해, 내부적으로 채팅방 생성이 되었지만 메시지 수발신이 없었던 채팅방
+        // 메시지 수발신이 없었기 때문에 lastMsg필드가 없습니다 
+        "roomId": 10,
+        "targetUserId": "9B8X7YWtA0XlNTBzCItRGmLlUKBYkHdshMPqtsE7sWE",
+        "targetUserNickname": "ktmihs",
+        "unReadCount": 0
+       },
+      {
+        "roomId": 1,
+        "targetUserId": "Z-NVwpPpbw7oOjHEn-CYEZ8V9nU3P9IIChz_9PuuVak",
+        "targetUserNickname": "j002",
+        "unReadCount": 2,
+        "lastMsg": {
+            "id": 66,
+            "timestamp": "2022-11-30T15:05:48.448Z",
+            "message": "개인 메시지 입니다.."
         }
-    ]
-    
-    ```
-    
-    - 실패 (401)
+      }
+     ]
+     ```
+   - 실패 (401)
     
     ```
     { // accessToken 권한 없을 때,
