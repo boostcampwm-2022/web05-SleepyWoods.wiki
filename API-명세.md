@@ -214,7 +214,7 @@
     
     ```
     [ // 팔로잉 2명
-        {  
+        {
             "userId": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
             "nickname": "hungjin",
             "characterName": "lion"
@@ -265,6 +265,7 @@
             "deleted": false
         }
     ]
+    
     ```
     
     ```
@@ -559,32 +560,211 @@
     
     - 성공 (200)
     
-     ```javascript
-     [
-      {
-        // socket -  chatRoomEntered 이벤트로 인해, 내부적으로 채팅방 생성이 되었지만 메시지 수발신이 없었던 채팅방
-        // 메시지 수발신이 없었기 때문에 lastMsg필드가 없습니다 
-        "roomId": 10,
-        "targetUserId": "9B8X7YWtA0XlNTBzCItRGmLlUKBYkHdshMPqtsE7sWE",
-        "targetUserNickname": "ktmihs",
-        "unReadCount": 0
-       },
-      {
-        "roomId": 1,
-        "targetUserId": "Z-NVwpPpbw7oOjHEn-CYEZ8V9nU3P9IIChz_9PuuVak",
-        "targetUserNickname": "j002",
-        "unReadCount": 2,
-        "lastMsg": {
-            "id": 66,
-            "timestamp": "2022-11-30T15:05:48.448Z",
-            "message": "개인 메시지 입니다.."
+    ```
+    [
+     {
+       // socket -  chatRoomEntered 이벤트로 인해, 내부적으로 채팅방 생성이 되었지만 메시지 수발신이 없었던 채팅방
+       // 메시지 수발신이 없었기 때문에 lastMsg필드가 없습니다
+       "roomId": 10,
+       "targetUserId": "9B8X7YWtA0XlNTBzCItRGmLlUKBYkHdshMPqtsE7sWE",
+       "targetUserNickname": "ktmihs",
+       "unReadCount": 0
+      },
+     {
+       "roomId": 1,
+       "targetUserId": "Z-NVwpPpbw7oOjHEn-CYEZ8V9nU3P9IIChz_9PuuVak",
+       "targetUserNickname": "j002",
+       "unReadCount": 2,
+       "lastMsg": {
+           "id": 66,
+           "timestamp": "2022-11-30T15:05:48.448Z",
+           "message": "개인 메시지 입니다.."
+       }
+     }
+    ]
+    
+    ```
+    
+    - 실패 (401)
+    
+    ```
+    { // accessToken 권한 없을 때,
+        "statusCode": 401,
+        "message": "Unauthorized"
+    }
+    
+    ```
+    
+
+## 채팅 내용 불러오기
+
+- 내가 속해있는 채팅방의 채팅 내용을 불러오기
+    
+    ### 요청
+    
+    - `GET` `/chat/content?targetUserId={상대방 userId}`
+        - Query 필수.
+    - 쿠키에 `accessToken` 필요
+    
+    ### 응답
+    
+    - 성공(200)
+        - 채팅 내용들 전부 전송.
+    
+    ```
+    [
+        {
+            "id": 29, // 해당 채팅방 내, chat 고유 id
+            "roomId": 1, // 해당 채팅방 고유 id
+            "timestamp": "2022-11-29T16:11:09.304Z", // 보낸 시각
+            "message": "감자 감자의 감자 감자의 감자", // 메시지 내용
+            "senderId": "IZI_1Wzwhqblu0A4KA_TCrtkl4mM55Qstc_FDKMv_sY" // 보낸 사람 id
+        },
+        {
+            "id": 30,
+            "roomId": 1,
+            "timestamp": "2022-11-29T16:11:09.304Z",
+            "message": "답장입니다",
+            "senderId": "Z-NVwpPpbw7oOjHEn-CYEZ8V9nU3P9IIChz_9PuuVak"
+        },
+        {
+            "id": 31,
+            "roomId": 1,
+            "timestamp": "2022-11-29T16:11:09.304Z",
+            "message": "답장입니다2",
+            "senderId": "Z-NVwpPpbw7oOjHEn-CYEZ8V9nU3P9IIChz_9PuuVak"
+        },]
+    
+    ```
+    
+    - 실패 (401)
+    
+    ```
+    { // accessToken 권한 없을 때,
+        "statusCode": 401,
+        "message": "Unauthorized"
+    }
+    
+    ```
+    
+
+## 채팅 내용 불러오기
+
+- 내가 속해있는 채팅방의 채팅 내용을 불러오기
+    
+    ### 요청
+    
+    - `GET` `/chat/content?targetUserId={상대방 userId}`
+        - Query 필수.
+    - 쿠키에 `accessToken` 필요
+    
+    ### 응답
+    
+    - 성공(200)
+        - 채팅 내용들 전부 전송.
+    
+    ```
+    [
+        {
+            "id": 29, // 해당 채팅방 내, chat 고유 id
+            "roomId": 1, // 해당 채팅방 고유 id
+            "timestamp": "2022-11-29T16:11:09.304Z", // 보낸 시각
+            "message": "감자 감자의 감자 감자의 감자", // 메시지 내용
+            "senderId": "IZI_1Wzwhqblu0A4KA_TCrtkl4mM55Qstc_FDKMv_sY" // 보낸 사람 id
+        },
+        {
+            "id": 30,
+            "roomId": 1,
+            "timestamp": "2022-11-29T16:11:09.304Z",
+            "message": "답장입니다",
+            "senderId": "Z-NVwpPpbw7oOjHEn-CYEZ8V9nU3P9IIChz_9PuuVak"
+        },
+        {
+            "id": 31,
+            "roomId": 1,
+            "timestamp": "2022-11-29T16:11:09.304Z",
+            "message": "답장입니다2",
+            "senderId": "Z-NVwpPpbw7oOjHEn-CYEZ8V9nU3P9IIChz_9PuuVak"
+        },]
+    
+    ```
+    
+    - 실패 (401)
+    
+    ```
+    { // accessToken 권한 없을 때,
+        "statusCode": 401,
+        "message": "Unauthorized"
+    }
+    
+    ```
+    
+
+# 🏅업적
+
+## 월별 걸음 수 랭킹 불러오기
+
+- 월별 걸음 수 랭킹 불러오기
+    
+    ### 요청
+    
+    - `GET` `/achievement/walk?year={yyyy}&month={m}&range={’all’ || ‘friend’}`
+    - 쿠키에 `accessToken` 필요
+    
+    ### 응답
+    
+    - 성공 (200)
+    
+    ```
+    [ // GET /achievement/walk?year=2022&month=12&range=all
+        {
+            "userid": "9B8X7YWtA0XlNTBzCItRGmLlUKBYkHdshMPqtsE7sWE",
+            "year": 2022,
+            "month": 12,
+            "walkcount": "2525",
+            "nickname": "ktmihs"
+        },
+        {
+            "userid": "k2526688659",
+            "year": 2022,
+            "month": 12,
+            "walkcount": "22",
+            "nickname": "j00002"
+        },
+        {
+            "userid": "1NJfqr-aPPEfIJPIvFNd6OzG8qFqTUSRNbT7bxM24R0",
+            "year": 2022,
+            "month": 12,
+            "walkcount": "10",
+            "nickname": "jongbin"
         }
-      }
-     ]
-     ```
-   - 실패 (401)
+    ]
+    ```
+    
+    - 성공 (200)
     
     ```
+    [ // GET /achievement/walk?year=2022&month=12&range=friend
+        {
+            "userid": "k2526688659",
+            "year": 2022,
+            "month": 12,
+            "walkcount": "22",
+            "nickname": "j00002"
+        },
+        {
+            "userid": "1NJfqr-aPPEfIJPIvFNd6OzG8qFqTUSRNbT7bxM24R0",
+            "year": 2022,
+            "month": 12,
+            "walkcount": "10",
+            "nickname": "jongbin"
+        }
+    ]
+    ```
+    
+    - 실패 (401) - 권한 x
+    
+    ```jsx
     { // accessToken 권한 없을 때,
         "statusCode": 401,
         "message": "Unauthorized"
@@ -592,106 +772,12 @@
     
     ```
     
-
-## 채팅 내용 불러오기
-
-- 내가 속해있는 채팅방의 채팅 내용을 불러오기
+    - 실패 (404) - 불러오기 오류
     
-    ### 요청
-    
-    - `GET` `/chat/content?targetUserId={상대방 userId}`
-        - Query 필수.
-    - 쿠키에 `accessToken` 필요
-    
-    ### 응답
-    
-    - 성공(200)
-        - 채팅 내용들 전부 전송.
-    
-    ```
-    [
-        {
-            "id": 29, // 해당 채팅방 내, chat 고유 id
-            "roomId": 1, // 해당 채팅방 고유 id
-            "timestamp": "2022-11-29T16:11:09.304Z", // 보낸 시각
-            "message": "감자 감자의 감자 감자의 감자", // 메시지 내용
-            "senderId": "IZI_1Wzwhqblu0A4KA_TCrtkl4mM55Qstc_FDKMv_sY" // 보낸 사람 id
-        },
-        {
-            "id": 30,
-            "roomId": 1,
-            "timestamp": "2022-11-29T16:11:09.304Z",
-            "message": "답장입니다",
-            "senderId": "Z-NVwpPpbw7oOjHEn-CYEZ8V9nU3P9IIChz_9PuuVak"
-        },
-        {
-            "id": 31,
-            "roomId": 1,
-            "timestamp": "2022-11-29T16:11:09.304Z",
-            "message": "답장입니다2",
-            "senderId": "Z-NVwpPpbw7oOjHEn-CYEZ8V9nU3P9IIChz_9PuuVak"
-        },]
-    
-    ```
-    
-    - 실패 (401)
-    
-    ```
-    { // accessToken 권한 없을 때,
-        "statusCode": 401,
-        "message": "Unauthorized"
-    }
-    
-    ```
-    
-
-## 채팅 내용 불러오기
-
-- 내가 속해있는 채팅방의 채팅 내용을 불러오기
-    
-    ### 요청
-    
-    - `GET` `/chat/content?targetUserId={상대방 userId}`
-        - Query 필수.
-    - 쿠키에 `accessToken` 필요
-    
-    ### 응답
-    
-    - 성공(200)
-        - 채팅 내용들 전부 전송.
-    
-    ```
-    [
-        {
-            "id": 29, // 해당 채팅방 내, chat 고유 id
-            "roomId": 1, // 해당 채팅방 고유 id
-            "timestamp": "2022-11-29T16:11:09.304Z", // 보낸 시각
-            "message": "감자 감자의 감자 감자의 감자", // 메시지 내용
-            "senderId": "IZI_1Wzwhqblu0A4KA_TCrtkl4mM55Qstc_FDKMv_sY" // 보낸 사람 id
-        },
-        {
-            "id": 30,
-            "roomId": 1,
-            "timestamp": "2022-11-29T16:11:09.304Z",
-            "message": "답장입니다",
-            "senderId": "Z-NVwpPpbw7oOjHEn-CYEZ8V9nU3P9IIChz_9PuuVak"
-        },
-        {
-            "id": 31,
-            "roomId": 1,
-            "timestamp": "2022-11-29T16:11:09.304Z",
-            "message": "답장입니다2",
-            "senderId": "Z-NVwpPpbw7oOjHEn-CYEZ8V9nU3P9IIChz_9PuuVak"
-        },]
-    
-    ```
-    
-    - 실패 (401)
-    
-    ```
-    { // accessToken 권한 없을 때,
-        "statusCode": 401,
-        "message": "Unauthorized"
+    ```jsx
+    { // 에러
+        "statusCode": 404,
+        "message": "유저들의 걸음 수를 불러올 수 없습니다."
     }
     
     ```
