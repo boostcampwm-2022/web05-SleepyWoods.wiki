@@ -68,6 +68,7 @@
         "y": 400,
         "direction": "right",
         "state": "wait",
+        "userState":"on",
         "roomName": "town"
     },
     
@@ -193,7 +194,9 @@
           "y": 400,
           "direction": "right",
           "state": "wait",
-          "roomName": "town"
+          "roomName": "town",
+          "userState":"on",
+          "walk": 5000 (10으로 나누세요~)
     }
     
     ```
