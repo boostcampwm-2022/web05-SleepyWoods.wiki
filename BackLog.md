@@ -93,6 +93,7 @@ ID | 기능명 | ID | 기능명 | ID | 기능명 | 특이사항 기입 | 상, �
   |   |   |   | 422 | 안 읽은 새 메시지 기능 |   | 상
 
 
+
 ## 5주차
 [Backlog 바로가기](https://docs.google.com/spreadsheets/d/1Gx4TyxFAbkOBsorWa26_AVMOk_UOJVQfh1wE_xPrXwg/edit#gid=409907383)
 
@@ -115,7 +116,11 @@ ID | 기능명 | ID | 기능명 | ID | 기능명 | 특이사항 기입 | 상, �
 400 | API | 410 | 걸음 수 DB | 411 | CRUD |   | 상
   |   | 420 | 이미지 업로드 |   |   |   | 중
   |   |   |   |   |   |   |  
-500 | Socket | 510 | 친구 state 전파 |   |   | On / Off / Busy / Do Not Disturb | 상
-  |   |   | 걸음수 |   |   |   | 상
+500 | Socket | 510 | 친구 state 전파 |   |   | On / Off / Busy | 상
+  |   | 520 | 걸음수 | 521 | BE 계산 |   | 상
+  |   |   |   | 522 | FE 랜더링 |   | 상
+600 | 메인 | 610 | 메인 로고 | 611 | 나무판달기 |   | 하
+
+
 
 
