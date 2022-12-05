@@ -33,7 +33,8 @@
             "y": 400,
             "direction": "right",
             "state": "wait",
-            "roomName": "town"
+            "roomName": "town",
+            "userState":"on",
         },
         {
             "id": "Z-NVwpPpbw7oOjHEn-CYEZ8V9nU3P9IIChz_9PuuVak",
@@ -46,7 +47,8 @@
             "y": 400,
             "direction": "right",
             "state": "wait",
-            "roomName": "town"
+            "roomName": "town",
+            "userState":"on",
         }
     ]
     
