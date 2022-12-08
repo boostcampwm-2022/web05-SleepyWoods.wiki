@@ -116,18 +116,19 @@
     
     - 다음 데이터를 body에 담아서 `userDataChanged` 이벤트 emit.
     
-    ```tsx
+    ```
     {
       nickname: string;
       characterName: string;
     }
+    
     ```
     
     ### 응답
     
     - 성공시 `userDataChanged` 이벤트로 채널 내 **broadcast**.
     
-    ```jsx
+    ```
     { // 유저의 바뀐 정보를 Update 하여 broadcast
         "id": "IZI_1Wzwhqblu0A4KA_TCrtkl4mM55Qstc_FDKMv_sY",
         "social": "naver",
@@ -141,6 +142,7 @@
         "state": "wait",
         "roomName": "town"
      },
+    
     ```
     
 
@@ -314,4 +316,229 @@
     
     ```
     
-    ###
+    ### 
+    
+
+## userStateChanged 이벤트
+
+- 유저의 다양한 활동 시, 변한 상태를 서버에서 `userStateChanged` 이벤트로 접속 중인 이들에게 전달
+- `userState` 는 `on`, `off`, `busy` 가 있으며. off 는 해당 이벤트가 아닌, `userLeaved` 이벤트로 감지합니다
+    
+    ### 응답
+    
+    - 상태가 변한 유저들의 정보가 전달됩니다.
+    
+    ```
+    { // 해당 유저들이 on 이 됨
+        "userIdList": [
+    					"IZI_1Wzwhqblu0A4KA_TCrtkl4mM55Qstc_FDKMv_sY",
+    					"Z-NVwpPpbw7oOjHEn-CYEZ8V9nU3P9IIChz_9PuuVak"
+    			]
+        "userState": "on",
+    
+    }
+    
+    ```
+    
+    ```
+    { // 해당 유저들이 busy가 됨
+        "userIdList": [
+    					"IZI_1Wzwhqblu0A4KA_TCrtkl4mM55Qstc_FDKMv_sY",
+    					"Z-NVwpPpbw7oOjHEn-CYEZ8V9nU3P9IIChz_9PuuVak"
+    			]
+        "userState": "busy",
+    
+    }
+    
+    ```
+    
+
+## callRequested 이벤트
+
+- 상대방에게 통화 시 `callRequested` 이벤트 서버에 전달
+- **나와 상대방의 상태는 `Busy` 가 됩니다.**
+    
+    ### 요청
+    
+    - 전화 받는 상대방의 userId와 함께 `callRequested` 이벤트 emit.
+    
+    ```
+    {
+    		calleeUserId: "전화 받는 상대 userId",
+    }
+    
+    ```
+    
+    ### 응답
+    
+    - 상대방에겐 다음과 같은 `callRequested` 이벤트가 전달됩니다.
+    
+    ```
+    { 
+    		callerUserId: "전화를 건 사람의 userId"	
+    }
+    
+    ```
+    
+    - 다른 모든 유저들에게 다음과 같은 `userStateChanged` 이벤트가 전달됩니다.
+    
+    ```
+    { 
+    		userIdList: [callerUserId, calleeUserId]
+    		userState : 'busy' 	
+    }
+    
+    ```
+    
+
+## callCanceled **이벤트**
+
+- 상대방에게 통화를 걸다가 취소 시 `callCanceled` 이벤트 서버에 전달
+- **상대방의 상태는 `Busy` → `on`이  됩니다.**
+    
+    ### 요청
+    
+    - 전화 받는 상대방의 userId와 함께 `callCanceled` 이벤트 emit.
+    
+    ```
+    {
+    		calleeUserId: "전화 받는 상대 userId",
+    }
+    
+    ```
+    
+    ### 응답
+    
+    - 상대방에겐 다음과 같은 `callCanceled` 이벤트가 전달됩니다.
+    
+    ```
+    { 
+    		callerUserId: "전화를 건 사람의 userId"	
+    }
+    
+    ```
+    
+    - 다른 모든 유저들에게 다음과 같은 `userStateChanged` 이벤트가 전달됩니다.
+    
+    ```
+    { 
+    		userIdList: [calleeUserId]
+    		userState : 'busy' 	
+    }
+    
+    ```
+    
+
+## callDenied 이벤트
+
+- 수신 중인 전화 거절 시, `callDenied` 이벤트 서버에 전달
+- **나의 상태는 `on` 이 됩니다.**
+    
+    ### 요청
+    
+    - 전화를 건 상대방의 userId와 함께 `callDenied` 이벤트 emit.
+    
+    ```
+    {
+    		callerUserId: "전화를 건 상대의 userId",
+    }
+    
+    ```
+    
+    ### 응답
+    
+    - 상대방에겐 다음과 같은 `callDenied` 이벤트가 전달됩니다.
+    
+    ```
+    { 
+    		calleeUserId: "전화를 거절한 사람의 userId"	
+    }
+    
+    ```
+    
+    - 다른 모든 유저들에게 다음과 같은 `userStateChanged` 이벤트가 전달됩니다.
+    
+    ```
+    { 
+    		userIdList: [calleeUserId]
+    		userState : 'on' 	
+    }
+    
+    ```
+    
+
+## callEntered **이벤트**
+
+- 상대방의 통화 수락 시 `callEntered` 이벤트 서버에 전달
+- **상대방과 나의 상태는 `Busy`가 됩니다.**
+    
+    ### 요청
+    
+    - 전화를 건 상대방의 userId와 함께 `callEntered` 이벤트 emit.
+    
+    ```
+    {
+    		callerUserId: "전화를 건 상대 userId",
+    }
+    
+    ```
+    
+    ### 응답
+    
+    - 전화를 건 상대방에겐 다음과 같은 `callEntered` 이벤트가 전달됩니다.
+    
+    ```
+    { 
+    		calleeUserId: "전화를 수락한 사람의 userId"	
+    }
+    
+    ```
+    
+    - 다른 모든 유저들에게 다음과 같은 `userStateChanged` 이벤트가 전달됩니다.
+    
+    ```
+    { 
+    		userIdList: [callerUserId, calleeUserId]
+    		userState : 'busy' 	
+    }
+    
+    ```
+    
+
+## callLeaved **이벤트**
+
+- 상대방과의 통화에서 나갈 경우 `callLeaved` 이벤트 서버에 전달
+- **나의 상태는 `on`이 됩니다.**
+    
+    ### 요청
+    
+    - 통화를 나가려는 나의 userId와 통화 중인 사람들의 목록과 함께 `callLeaved` 이벤트 emit.
+    
+    ```
+    {
+    		leavingUserId: "통화를 나가는 나의 userId",
+        callingUserList: [ 현재 통화중인 사람들의 userIdList]
+    }
+    
+    ```
+    
+    ### 응답
+    
+    - 통화 목록에 있던 사람들에겐 다음과 같은 `callLeaved` 이벤트가 전달됩니다.
+    
+    ```
+    { 
+    		leavingUserId: "통화를 나가는 사람의 userId",
+    }
+    
+    ```
+    
+    - 다른 모든 유저들에게 다음과 같은 `userStateChanged` 이벤트가 전달됩니다.
+    
+    ```
+    { 
+    		userIdList: [leavingUserId]
+    		userState : 'on' 	
+    }
+    
+    ```
