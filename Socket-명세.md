@@ -663,4 +663,4 @@
     
     ### 유의 사항
     
-    - `callLeaved` 이벤트가 발생할 때마다, client 측은 본인이 혼자 통화에 있는 지를 확인하여 `callLeaved` 이벤트를 쏴주어야 합니다.
+    - `callLeaved` 이벤트가 발생할 때마다, callRoom에 날라오는 `callingRoomUserStateChanged`를 확인하여 client 측은 본인이 혼자 통화에 있는 지를 확인하여 `callLeaved` 이벤트를 쏴주어야 합니다.
